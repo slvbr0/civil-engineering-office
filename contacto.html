@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+  <title>Contacto — Salvador Adam Llopis</title>
+  <meta name="description" content="Contacto para consultas de ingeniería: dirección de obra, control técnico y económico, eficiencia hídrica e informes periciales.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contacto — Salvador Adam Llopis">
+  <meta property="og:description" content="Solicite una consulta de ingeniería en Valencia / Comunitat Valenciana.">
+  <meta property="og:locale" content="es_ES">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-title">Salvador Adam Llopis</span>
+        <span class="brand-sub">Oficina Técnica de Ingeniería de Proyectos</span>
+      </a>
+      <span class="cred-pill">CICCP nº 33723</span>
+      <nav class="main-nav" aria-label="Principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="servicios.html" class="nav-link">Servicios</a>
+        <a href="proyectos.html" class="nav-link">Proyectos</a>
+        <a href="tecnologia.html" class="nav-link">Tecnología</a>
+        <a href="contacto.html" class="nav-link is-active" aria-current="page">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="garden-grid">
+      <aside class="rail">
+        <div class="rail-card">
+          <p class="eyebrow">Contacto directo</p>
+          <dl class="meta-list">
+            <div><dt>Colegiado</dt><dd>CICCP nº 33723</dd></div>
+            <div><dt>Ubicación</dt><dd>Valencia / Comunitat Valenciana</dd></div>
+            <div><dt>Correo profesional</dt><dd>{{PRO_EMAIL}}</dd></div>
+          </dl>
+          <a class="btn-primary" href="contacto.html">Solicitar consulta</a>
+        </div>
+      </aside>
+
+      <article class="content">
+        <header class="page-head">
+          <p class="eyebrow">Oficina Técnica · Contacto</p>
+          <h1>Contacto</h1>
+          <p class="lede">Describa su proyecto o encargo. Le responderé con el alcance y los entregables previstos.</p>
+          <p class="form-note">Correo profesional: {{PRO_EMAIL}} (pendiente W_WEB_2)</p>
+        </header>
+
+        <form class="form-card contact-form" data-web3form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="{{WEB3FORMS_KEY}}">
+          <input type="checkbox" name="botcheck" class="hp" style="display:none" aria-hidden="true" tabindex="-1">
+
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="servicio">Línea de servicio</label>
+            <select id="servicio" name="servicio" required>
+              <option value="">Seleccione una opción</option>
+              <option value="proyecto-direccion">Proyecto y Dirección de Obra</option>
+              <option value="control-tecnico">Control Técnico y Económico</option>
+              <option value="eficiencia-hidrica">Eficiencia Hídrica y Resiliencia Climática</option>
+              <option value="informes-periciales">Informes Periciales</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+          </div>
+
+          <div class="checkbox-row">
+            <input type="checkbox" id="rgpd" name="rgpd" required>
+            <label for="rgpd">He leído y acepto el tratamiento de mis datos para responder a esta consulta (RGPD).</label>
+          </div>
+
+          <p class="rgpd-notice">Los datos facilitados se usan únicamente para gestionar la consulta y no se ceden a terceros ajenos al servicio de envío del formulario.</p>
+
+          <button type="submit" class="btn-primary">Enviar consulta</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">Salvador Adam Llopis — Oficina Técnica de Ingeniería de Proyectos</p>
+      <p class="footer-cred">CICCP nº 33723 · Valencia / Comunitat Valenciana</p>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="index.html">Inicio</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="proyectos.html">Proyectos</a>
+        <a href="tecnologia.html">Tecnología</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+      <p class="footer-copy">© <span data-year></span> Salvador Adam Llopis</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* Design tokens — Garden V4 light architectural */
+:root {
+  --paper: #FAFAF8;
+  --card: #FFFFFF;
+  --ink: #0F172A;
+  --slate: #475569;
+  --hairline: #E2E8F0;
+  --cobalt: #0B5ED7;
+  --cobalt-soft: #E8F0FE;
+  --emerald: #15803D;
+  --emerald-bg: #DCFCE7;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", Times, serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-hero: clamp(2.25rem, 5vw, 3.5rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --header-h: 72px;
+  --rail-w: 240px;
+  --content-w: 860px;
+  --page-w: 1180px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 24px 48px rgba(15, 23, 42, 0.12);
+
+  --focus-ring: 0 0 0 3px rgba(11, 94, 215, 0.35);
+  --transition: 160ms ease;
+}
