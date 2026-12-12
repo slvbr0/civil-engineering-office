@@ -17,6 +17,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -38,7 +39,7 @@
   <main id="main">
     <div class="garden-grid">
       <aside class="rail">
-        <div class="rail-card">
+        <div class="rail-card reveal">
           <p class="eyebrow">Contacto directo</p>
           <dl class="meta-list">
             <div><dt>Colegiado</dt><dd>CICCP nº 33723</dd></div>
@@ -51,11 +52,11 @@
 
       <article class="content">
         <section class="hero">
-          <video class="hero-video" autoplay muted loop playsinline poster="assets/media/hero-sph-poster.svg">
+          <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" focusable="false" poster="assets/media/hero-sph-poster.jpg">
             <source src="assets/media/hero-sph.webm" type="video/webm">
           </video>
-          <img class="hero-poster" src="assets/media/hero-sph-poster.svg" width="1280" height="720" loading="lazy" alt="Visualización conceptual de partículas de agua sobre terreno">
-          <span class="badge-telemetry">CUDA · SPH</span>
+          <img class="hero-poster" src="assets/media/hero-sph-poster.jpg" width="1280" height="720" loading="lazy" alt="Visualización conceptual de partículas de agua sobre terreno">
+          <span class="badge-telemetry"><span class="live-dot"></span>GPU · CUDA LIVE SPEC</span>
           <div class="hero-fallback">
             <div>
               <p class="eyebrow">Oficina Técnica · Valencia</p>
@@ -65,59 +66,75 @@
                 <a class="btn-primary" href="contacto.html">Solicitar consulta</a>
                 <a class="btn-secondary" href="tecnologia.html">GPU Simulation Stack (EN)</a>
               </div>
+              <div class="tilt-perspective">
+                <aside class="tilt-card card" data-tilt>
+                  <p class="eyebrow">Simulación GPU</p>
+                  <dl class="meta-list table-spec">
+                    <div><dt>HIDRÁULICA/SPH</dt><dd>DualSPHysics · partículas</dd></div>
+                    <div><dt>CUDA</dt><dd>Cómputo en GPU</dd></div>
+                    <div><dt>OptiX</dt><dd>Render de resultados</dd></div>
+                    <div><dt>Python/Power BI</dt><dd>Datos y reporting</dd></div>
+                  </dl>
+                </aside>
+              </div>
             </div>
           </div>
         </section>
 
-        <section class="credentials-strip" aria-label="Credenciales">
-          <div class="cred-item">
+        <section class="credentials-strip reveal" aria-label="Credenciales">
+          <div class="cred-item reveal" style="--d:0s">
             <strong>ICCP UPV — Hidráulica e Hidrología</strong>
             <span>Formación</span>
           </div>
-          <div class="cred-item">
+          <div class="cred-item reveal" style="--d:.08s">
             <strong>MSc Big Data &amp; Analytics (UAX)</strong>
             <span>Posgrado</span>
           </div>
-          <div class="cred-item">
+          <div class="cred-item reveal" style="--d:.16s">
             <strong>10+ años</strong>
             <span>Experiencia en ingeniería de proyectos</span>
           </div>
         </section>
 
-        <section class="kpi-row" aria-label="Cifras clave">
-          <div class="kpi">
-            <span class="kpi-value">450 km</span>
+        <section class="kpi-row reveal" aria-label="Cifras clave">
+          <div class="kpi reveal" style="--d:0s">
+            <span class="kpi-value" data-count="450" data-suffix=" km">450 km</span>
             <span class="kpi-label">QA/QC en línea de alta velocidad</span>
           </div>
-          <div class="kpi">
-            <span class="kpi-value">5+</span>
+          <div class="kpi reveal" style="--d:.08s">
+            <span class="kpi-value" data-count="5" data-suffix="+">5+</span>
             <span class="kpi-label">Obras municipales concurrentes</span>
           </div>
-          <div class="kpi">
-            <span class="kpi-value">10+</span>
+          <div class="kpi reveal" style="--d:.16s">
+            <span class="kpi-value" data-count="10" data-suffix="+">10+</span>
             <span class="kpi-label">Años de experiencia</span>
+          </div>
+          <div class="kpi reveal" style="--d:.24s">
+            <span class="kpi-value">CUDA/SPH</span>
+            <span class="kpi-label">Simulación hidrodinámica en GPU</span>
           </div>
         </section>
 
-        <section class="services-block">
+        <section class="services-block reveal">
+          <p class="eyebrow">Oficina Técnica · Servicios</p>
           <h2>Servicios</h2>
           <div class="service-grid">
-            <article class="service-card">
+            <article class="service-card reveal" style="--d:0s">
               <h3>Proyecto y Dirección de Obra</h3>
               <p>Hidráulica, abastecimiento, saneamiento, drenaje urbano sostenible y obras de costas.</p>
               <a href="servicios.html">Ver alcance</a>
             </article>
-            <article class="service-card">
+            <article class="service-card reveal" style="--d:.08s">
               <h3>Control Técnico y Económico</h3>
               <p>Seguimiento de ejecución, control de costes y verificación de unidades de obra.</p>
               <a href="servicios.html">Ver alcance</a>
             </article>
-            <article class="service-card">
+            <article class="service-card reveal" style="--d:.16s">
               <h3>Eficiencia Hídrica y Resiliencia Climática</h3>
               <p>Estudios de inundabilidad y adaptación frente a eventos extremos (DANA).</p>
               <a href="servicios.html">Ver alcance</a>
             </article>
-            <article class="service-card">
+            <article class="service-card reveal" style="--d:.24s">
               <h3>Informes Periciales</h3>
               <p>Informes técnicos para procedimientos judiciales y de parte.</p>
               <a href="servicios.html">Ver alcance</a>
@@ -125,22 +142,23 @@
           </div>
         </section>
 
-        <section class="featured-block">
+        <section class="featured-block reveal">
+          <p class="eyebrow">Obras · Casos representativos</p>
           <h2>Proyectos destacados</h2>
           <div class="service-grid featured-grid">
-            <article class="case-card" data-category="lineal">
+            <article class="case-card reveal" data-category="lineal" style="--d:0s">
               <p class="case-meta">KSA · Línea de alta velocidad</p>
               <h3>Haramain HSR — QA/QC</h3>
               <p>Control de calidad y verificación de 450 km de línea de alta velocidad.</p>
               <a href="proyectos.html">Ver proyecto</a>
             </article>
-            <article class="case-card" data-category="municipal">
+            <article class="case-card reveal" data-category="municipal" style="--d:.08s">
               <p class="case-meta">Tavernes de la Valldigna · Seguimiento</p>
               <h3>Obras municipales concurrentes</h3>
               <p>Seguimiento concurrente de 5+ actuaciones de obra municipal.</p>
               <a href="proyectos.html">Ver proyecto</a>
             </article>
-            <article class="case-card" data-category="hidraulica">
+            <article class="case-card reveal" data-category="hidraulica" style="--d:.16s">
               <p class="case-meta">Comunitat Valenciana · Estudios</p>
               <h3>Drenaje urbano e inundabilidad</h3>
               <p>Estudios de inundabilidad y drenaje urbano sostenible.</p>
@@ -149,7 +167,8 @@
           </div>
         </section>
 
-        <section class="service-card cta-card">
+        <section class="service-card cta-card reveal">
+          <p class="eyebrow">Contacto</p>
           <h2>¿Necesita criterio técnico para su proyecto?</h2>
           <p>Dirección de obra, control económico, eficiencia hídrica o informe pericial.</p>
           <a class="btn-primary" href="contacto.html">Solicitar consulta</a>

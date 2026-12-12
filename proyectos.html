@@ -17,6 +17,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -38,7 +39,7 @@
   <main id="main">
     <div class="garden-grid">
       <aside class="rail">
-        <div class="rail-card">
+        <div class="rail-card reveal">
           <p class="eyebrow">Contacto directo</p>
           <dl class="meta-list">
             <div><dt>Colegiado</dt><dd>CICCP nº 33723</dd></div>
@@ -56,49 +57,53 @@
           <p class="lede">Casos representativos de obra lineal, gestión municipal, hidráulica y simulación.</p>
         </header>
 
-        <h2>Casos y actuaciones</h2>
+        <section class="projects-block reveal">
+          <p class="eyebrow">Obras · Casos y actuaciones</p>
+          <h2>Casos y actuaciones</h2>
 
-        <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
-          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
-          <button type="button" class="filter-btn" data-filter="hidraulica" aria-pressed="false">Hidráulica y Costas</button>
-          <button type="button" class="filter-btn" data-filter="lineal" aria-pressed="false">Infraestructura Lineal</button>
-          <button type="button" class="filter-btn" data-filter="municipal" aria-pressed="false">Gestión Municipal</button>
-          <button type="button" class="filter-btn" data-filter="simulacion" aria-pressed="false">Simulación</button>
-        </div>
+          <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="hidraulica" aria-pressed="false">Hidráulica y Costas</button>
+            <button type="button" class="filter-btn" data-filter="lineal" aria-pressed="false">Infraestructura Lineal</button>
+            <button type="button" class="filter-btn" data-filter="municipal" aria-pressed="false">Gestión Municipal</button>
+            <button type="button" class="filter-btn" data-filter="simulacion" aria-pressed="false">Simulación</button>
+          </div>
 
-        <p class="media-note">Fotografías disponibles tras aprobación (W_WEB_5).</p>
+          <p class="media-note">Fotografías disponibles tras aprobación (W_WEB_5).</p>
 
-        <div class="projects-grid">
-          <article class="case-card" data-category="lineal" data-id="haramain-hsr">
-            <p class="case-meta">KSA · año sin confirmar</p>
-            <h3>Haramain HSR — QA/QC</h3>
-            <p class="case-scope">QA/QC vía e infraestructura</p>
-            <p class="case-result">450 km de línea de alta velocidad</p>
-          </article>
+          <div class="projects-grid">
+            <article class="case-card reveal" data-category="lineal" data-id="haramain-hsr" style="--d:0s">
+              <p class="case-meta">KSA · año sin confirmar</p>
+              <h3>Haramain HSR — QA/QC</h3>
+              <p class="case-scope">QA/QC vía e infraestructura</p>
+              <p class="case-result">450 km de línea de alta velocidad</p>
+            </article>
 
-          <article class="case-card" data-category="municipal" data-id="tavernes-municipal">
-            <p class="case-meta">Tavernes de la Valldigna · año sin confirmar</p>
-            <h3>Obras municipales concurrentes</h3>
-            <p class="case-scope">Seguimiento concurrente de obra municipal</p>
-            <p class="case-result">5+ actuaciones simultáneas</p>
-          </article>
+            <article class="case-card reveal" data-category="municipal" data-id="tavernes-municipal" style="--d:.08s">
+              <p class="case-meta">Tavernes de la Valldigna · año sin confirmar</p>
+              <h3>Obras municipales concurrentes</h3>
+              <p class="case-scope">Seguimiento concurrente de obra municipal</p>
+              <p class="case-result">5+ actuaciones simultáneas</p>
+            </article>
 
-          <article class="case-card" data-category="hidraulica" data-id="drenaje-urbano-valencia">
-            <p class="case-meta">Comunitat Valenciana · año sin confirmar</p>
-            <h3>Drenaje urbano e inundabilidad</h3>
-            <p class="case-scope">Estudios de drenaje urbano sostenible e inundabilidad</p>
-            <p class="case-result">Estudios de inundabilidad y drenaje sostenible</p>
-          </article>
+            <article class="case-card reveal" data-category="hidraulica" data-id="drenaje-urbano-valencia" style="--d:.16s">
+              <p class="case-meta">Comunitat Valenciana · año sin confirmar</p>
+              <h3>Drenaje urbano e inundabilidad</h3>
+              <p class="case-scope">Estudios de drenaje urbano sostenible e inundabilidad</p>
+              <p class="case-result">Estudios de inundabilidad y drenaje sostenible</p>
+            </article>
 
-          <article class="case-card" data-category="simulacion" data-id="simulacion-sph">
-            <p class="case-meta">Valencia / Comunitat Valenciana · año sin confirmar</p>
-            <h3>Simulación hidráulica SPH</h3>
-            <p class="case-scope">DualSPHysics sobre CUDA/OptiX</p>
-            <p class="case-result">Modelado de partículas a escala de laboratorio</p>
-          </article>
-        </div>
+            <article class="case-card reveal" data-category="simulacion" data-id="simulacion-sph" style="--d:.24s">
+              <p class="case-meta">Valencia / Comunitat Valenciana · año sin confirmar</p>
+              <h3>Simulación hidráulica SPH</h3>
+              <p class="case-scope">DualSPHysics sobre CUDA/OptiX</p>
+              <p class="case-result">Modelado de partículas a escala de laboratorio</p>
+            </article>
+          </div>
+        </section>
 
-        <section class="service-card cta-card">
+        <section class="service-card cta-card reveal">
+          <p class="eyebrow">Contacto</p>
           <h2>¿Quiere conocer el detalle de un caso?</h2>
           <p>Explique su proyecto y valoro el encargo.</p>
           <a class="btn-primary" href="contacto.html">Solicitar consulta</a>

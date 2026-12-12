@@ -1,15 +1,134 @@
-/* Civil-NVIDIA-Web — vanilla, defer-safe */
+/* Civil-NVIDIA-Web — refined dark, vanilla, defer-safe */
 (function () {
   'use strict';
 
-  /* Reduced motion */
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (reduce) document.documentElement.classList.add('reduced-motion');
+
+  /* Reveal opt-in must run before paint of deferred script consumers */
+  if (!reduce) document.documentElement.classList.add('js-reveal');
+
+  /* Reduced motion: stop the hero loop */
   if (reduce) {
-    document.documentElement.classList.add('reduced-motion');
     document.querySelectorAll('.hero-video').forEach(function (video) {
       video.autoplay = false;
       video.removeAttribute('autoplay');
       try { video.pause(); } catch (e) {}
+    });
+  }
+
+  /* IntersectionObserver reveals */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (revealEls.length) {
+    if ('IntersectionObserver' in window && !reduce) {
+      var revealIO = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(function (el) { revealIO.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+    }
+  }
+
+  /* KPI counters */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  function setCounterFinal(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(target)) return;
+    el.textContent = String(target) + (el.getAttribute('data-suffix') || '');
+  }
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (isNaN(target)) return;
+    var suffix = el.getAttribute('data-suffix') || '';
+    var start = null;
+    var duration = 900;
+    function step(now) {
+      if (start === null) start = now;
+      var progress = Math.min((now - start) / duration, 1);
+      var value = Math.round(target * progress);
+      el.textContent = String(value) + suffix;
+      if (progress < 1) window.requestAnimationFrame(step);
+      else el.textContent = String(target) + suffix;
+    }
+    window.requestAnimationFrame(step);
+  }
+  if (counters.length) {
+    if (reduce || !('IntersectionObserver' in window)) {
+      counters.forEach(setCounterFinal);
+    } else {
+      var counterIO = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          animateCounter(entry.target);
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.15 });
+      counters.forEach(function (el) { counterIO.observe(el); });
+    }
+  }
+
+  /* Scroll progress + hero parallax (rAF throttled) */
+  var progressBar = document.querySelector('.scroll-progress-bar');
+  if (!progressBar) {
+    var progress = document.createElement('div');
+    progress.className = 'scroll-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    progressBar = document.createElement('div');
+    progressBar.className = 'scroll-progress-bar';
+    progress.appendChild(progressBar);
+    document.body.appendChild(progress);
+  }
+
+  var hero = document.querySelector('.hero');
+  var ticking = false;
+
+  function updateScroll() {
+    ticking = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+
+    if (hero && !reduce) {
+      var rect = hero.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        var offset = Math.min(window.scrollY * 0.22, 120);
+        hero.style.setProperty('--hero-py', offset.toFixed(1) + 'px');
+      }
+    }
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(updateScroll);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateScroll();
+
+  /* Pointer tilt */
+  var tiltEls = Array.prototype.slice.call(document.querySelectorAll('[data-tilt]'));
+  if (tiltEls.length && !reduce) {
+    var clamp = function (value, min, max) { return Math.max(min, Math.min(max, value)); };
+    tiltEls.forEach(function (el) {
+      el.addEventListener('pointermove', function (event) {
+        if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+        var rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var px = (event.clientX - rect.left) / rect.width;
+        var py = (event.clientY - rect.top) / rect.height;
+        var rotateY = clamp((px - 0.5) * 12, -6, 6);
+        var rotateX = clamp((0.5 - py) * -12, -6, 6);
+        el.style.transform = 'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
+      }, { passive: true });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
     });
   }
 
@@ -40,8 +159,13 @@
     function setStatus(text, state) {
       if (!status) return;
       status.textContent = text;
-      if (state) status.setAttribute('data-state', state);
-      else status.removeAttribute('data-state');
+      status.classList.remove('is-error', 'is-success');
+      if (state) {
+        status.setAttribute('data-state', state);
+        status.classList.add(state === 'error' ? 'is-error' : 'is-success');
+      } else {
+        status.removeAttribute('data-state');
+      }
     }
     form.addEventListener('submit', function (event) {
       event.preventDefault();

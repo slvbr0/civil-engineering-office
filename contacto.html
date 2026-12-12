@@ -17,6 +17,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar"></div></div>
 
   <header class="site-header">
     <div class="header-inner">
@@ -38,7 +39,7 @@
   <main id="main">
     <div class="garden-grid">
       <aside class="rail">
-        <div class="rail-card">
+        <div class="rail-card reveal">
           <p class="eyebrow">Contacto directo</p>
           <dl class="meta-list">
             <div><dt>Colegiado</dt><dd>CICCP nº 33723</dd></div>
@@ -57,7 +58,7 @@
           <p class="form-note">Correo profesional: {{PRO_EMAIL}} (pendiente W_WEB_2)</p>
         </header>
 
-        <form class="form-card contact-form" data-web3form action="https://api.web3forms.com/submit" method="POST">
+        <form class="form-card contact-form reveal" data-web3form action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="{{WEB3FORMS_KEY}}">
           <input type="checkbox" name="botcheck" class="hp" style="display:none" aria-hidden="true" tabindex="-1">
 
