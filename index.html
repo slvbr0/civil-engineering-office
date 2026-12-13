@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <script src="js/site.js" defer></script>
+  <script src="js/particles.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -52,19 +53,25 @@
 
       <article class="content">
         <section class="hero">
-          <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" focusable="false" poster="assets/media/hero-sph-poster.jpg">
-            <source src="assets/media/hero-sph.webm" type="video/webm">
-          </video>
+          <canvas id="particle-field" aria-hidden="true"></canvas>
           <img class="hero-poster" src="assets/media/hero-sph-poster.jpg" width="1280" height="720" loading="lazy" alt="Visualización conceptual de partículas de agua sobre terreno">
-          <span class="badge-telemetry"><span class="live-dot"></span>GPU · CUDA LIVE SPEC</span>
+          <span class="hud-corner hud-tl" aria-hidden="true"></span>
+          <span class="hud-corner hud-tr" aria-hidden="true"></span>
+          <span class="hud-corner hud-bl" aria-hidden="true"></span>
+          <span class="hud-corner hud-br" aria-hidden="true"></span>
+          <aside class="hud-telemetry" aria-hidden="true">CICCP Nº 33723<br><span class="live-dot"></span>GPU · CUDA SPH<br>DUALSPHYSICS / OPTIX<br>VALENCIA</aside>
           <div class="hero-fallback">
             <div>
               <p class="eyebrow">Oficina Técnica · Valencia</p>
-              <h1>Salvador Adam Llopis</h1>
-              <p class="lede">Ingeniería de proyectos hidráulicos y de obra civil. Dirección de obra, control técnico y económico, eficiencia hídrica e informes periciales.</p>
+              <h1><span data-scramble>Ingeniería que simula el agua</span></h1>
+              <p class="lede">Ingeniería de proyectos hidráulicos y de obra civil. Dirección de obra, control técnico y económico, eficiencia hídrica e informes periciales. <em class="serif-accent">Del estudio a la obra ejecutada.</em></p>
               <div class="btn-row">
                 <a class="btn-primary" href="contacto.html">Solicitar consulta</a>
                 <a class="btn-secondary" href="tecnologia.html">GPU Simulation Stack (EN)</a>
+              </div>
+              <div class="particle-controls">
+                <button type="button" class="btn btn-ghost-sm" data-particle-action="pause" aria-pressed="false">Pausar partículas</button>
+                <button type="button" class="btn btn-ghost-sm" data-particle-action="reset">Reiniciar campo</button>
               </div>
               <div class="tilt-perspective">
                 <aside class="tilt-card card" data-tilt>
@@ -112,6 +119,27 @@
           <div class="kpi reveal" style="--d:.24s">
             <span class="kpi-value">CUDA/SPH</span>
             <span class="kpi-label">Simulación hidrodinámica en GPU</span>
+          </div>
+        </section>
+
+        <section class="chapters-seq reveal" aria-label="Capítulos">
+          <div class="chapters-index mono" aria-hidden="true">01 AGUA<br>02 OBRA<br>03 DATOS</div>
+          <div class="chapters-list">
+            <article class="chapter reveal" style="--d:0s">
+              <p class="eyebrow">Capítulo 01 · Hidráulica</p>
+              <h2>El agua no perdona. La ingeniería, tampoco.</h2>
+              <p>Simulación SPH en GPU de inundaciones y drenaje urbano: física de partículas sobre CUDA.</p>
+            </article>
+            <article class="chapter reveal" style="--d:.08s">
+              <p class="eyebrow">Capítulo 02 · Dirección de obra</p>
+              <h2>Del plano a la calle.</h2>
+              <p>450 km de alta velocidad Haramain y obra municipal concurrente en Tavernes. Proyecto, medición y certificación con firma propia — CICCP nº 33723.</p>
+            </article>
+            <article class="chapter reveal" style="--d:.16s">
+              <p class="eyebrow">Capítulo 03 · Datos · GPU · IA</p>
+              <h2>Simular antes de construir.</h2>
+              <p>DualSPHysics sobre CUDA, paneles Python/Power BI y automatización de QA en el flujo de proyecto.</p>
+            </article>
           </div>
         </section>
 

@@ -193,6 +193,32 @@
     });
   });
 
+  /* Scramble decode — [data-scramble], skipped under reduced motion */
+  var scrambleEls = Array.prototype.slice.call(document.querySelectorAll('[data-scramble]'));
+  if (scrambleEls.length && !reduce) {
+    var SCRAMBLE_CH = '█▚▞/\\<>+*=';
+    scrambleEls.forEach(function (el) {
+      var original = el.textContent;
+      var total = 140 + original.length * 26 + 420;
+      var t0 = performance.now();
+      function decode(now) {
+        var t = now - t0;
+        var out = '';
+        for (var i = 0; i < original.length; i++) {
+          var start = 140 + i * 26;
+          var end = start + 420;
+          if (original.charAt(i) === ' ') out += ' ';
+          else if (t < end) out += SCRAMBLE_CH.charAt(Math.floor(Math.random() * SCRAMBLE_CH.length));
+          else out += original.charAt(i);
+        }
+        el.textContent = out;
+        if (t < total) window.requestAnimationFrame(decode);
+        else el.textContent = original;
+      }
+      window.requestAnimationFrame(decode);
+    });
+  }
+
   /* Footer year */
   var year = new Date().getFullYear();
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = year; });

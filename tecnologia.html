@@ -53,9 +53,16 @@
       <article class="content">
         <header class="page-head">
           <p class="eyebrow">Oficina Técnica · Tecnología</p>
-          <h1>Tecnología aplicada a la ingeniería</h1>
+          <h1>Tecnología aplicada a la <em class="serif-accent">ingeniería</em></h1>
           <p class="lede">Métodos numéricos en GPU, análisis de datos y automatización al servicio del proyecto de obra civil.</p>
         </header>
+
+        <figure class="video-band reveal">
+          <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" focusable="false" poster="assets/media/hero-sph-poster.jpg">
+            <source src="assets/media/hero-sph.webm" type="video/webm">
+          </video>
+          <figcaption class="note">Prueba visual de simulación SPH (render Blender) — captura DualSPHysics pendiente W_WEB_6.</figcaption>
+        </figure>
 
         <section class="service-card card reveal" id="gpu-hydrodynamics" style="--d:0s">
           <span class="badge-telemetry"><span class="live-dot"></span>GPU · LIVE SPEC</span>
@@ -98,6 +105,14 @@
           <p>The office applies GPU-based hydrodynamics and data engineering to civil and hydraulic engineering work. Flood and flow behaviour is simulated with DualSPHysics, an SPH particle solver that runs the core computation on CUDA. Results are rendered with OptiX for inspection and reporting.</p>
           <p>Engineering data is processed in Python. NumPy and SciPy handle numerical computation, GeoPandas manages geospatial layers, and PyTorch supports modelling. Power BI turns the processed data into dashboards for project control.</p>
           <p>Quality control is automated: repeatable checks and scripts reduce manual verification and make project follow-up traceable.</p>
+          <pre class="code-block" tabindex="0"><code>// Illustrative SPH neighbour loop (conceptual example)
+for each particle i:
+  for each neighbour j in grid cell:
+    rho_i += m * W(r_ij, h)
+    f_i  += m * (p_i/rho_i + p_j/rho_j) * gradW(r_ij, h)
+integrate: v += f/rho * dt
+</code></pre>
+          <p class="note">Illustrative pseudocode — not production source.</p>
           <ul class="spec-list">
             <li><strong>Solver:</strong> DualSPHysics (SPH)</li>
             <li><strong>Compute:</strong> CUDA</li>
@@ -112,6 +127,12 @@
           <h3>Personal Research &amp; Digital Garden</h3>
           <p>slvbr0.github.io (external)</p>
         </a>
+
+        <div class="external-card card reveal">
+          <h3>GitHub — slvbr0</h3>
+          <p>Código público: sistemas autónomos (command-center), enrutado LLM local, IA de póquer (CFR/OpenSpiel), transcripción local Whisper.</p>
+          <a href="https://github.com/slvbr0" rel="noopener" target="_blank">github.com/slvbr0 ↗</a>
+        </div>
       </article>
     </div>
   </main>
