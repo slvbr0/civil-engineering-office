@@ -4,12 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080808'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%236ee7b7'/%3E%3C/svg%3E">
   <title>Tecnología — Salvador Adam Llopis</title>
   <meta name="description" content="Hidrodinámica GPU con DualSPHysics sobre CUDA y OptiX, pipelines de datos en Python y Power BI, y automatización de control de calidad.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tecnología — Salvador Adam Llopis">
-  <meta property="og:description" content="Simulación SPH en GPU, análisis de datos y automatización de QA para ingeniería civil.">
+  <meta property="og:description" content="Hidrodinámica GPU con DualSPHysics sobre CUDA y OptiX, pipelines de datos en Python y Power BI, y automatización de control de calidad.">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://slvbr0.github.io/civil-engineering-office/assets/media/hero-sph-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Visualización conceptual de partículas de agua sobre terreno">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tecnología — Salvador Adam Llopis">
+  <meta name="twitter:description" content="Hidrodinámica GPU con DualSPHysics sobre CUDA y OptiX, pipelines de datos en Python y Power BI, y automatización de control de calidad.">
+  <meta name="twitter:image" content="https://slvbr0.github.io/civil-engineering-office/assets/media/hero-sph-poster.jpg">
+  <link rel="canonical" href="https://slvbr0.github.io/civil-engineering-office/tecnologia.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Salvador Adam Llopis — Oficina Técnica de Ingeniería de Proyectos","areaServed":"Comunitat Valenciana","identifier":"CICCP nº 33723","url":"https://slvbr0.github.io/civil-engineering-office/"}</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -44,7 +56,8 @@
           <dl class="meta-list">
             <div><dt>Colegiado</dt><dd>CICCP nº 33723</dd></div>
             <div><dt>Ubicación</dt><dd>Valencia / Comunitat Valenciana</dd></div>
-            <div><dt>Correo profesional</dt><dd>{{PRO_EMAIL}}</dd></div>
+            <!-- {{PRO_EMAIL}} W_WEB_2 -->
+            <div><dt>Correo profesional</dt><dd data-pending="email">Canal de correo en habilitación</dd></div>
           </dl>
           <a class="btn-primary" href="contacto.html">Solicitar consulta</a>
         </div>
@@ -58,14 +71,14 @@
         </header>
 
         <figure class="video-band reveal">
-          <video class="hero-video" autoplay muted loop playsinline aria-hidden="true" focusable="false" poster="assets/media/hero-sph-poster.jpg">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" focusable="false" poster="assets/media/hero-sph-poster.jpg">
             <source src="assets/media/hero-sph.webm" type="video/webm">
           </video>
-          <figcaption class="note">Prueba visual de simulación SPH (render Blender) — captura DualSPHysics pendiente W_WEB_6.</figcaption>
+          <figcaption class="note">Prueba visual de simulación SPH (render Blender) — captura DualSPHysics pendiente de autorización del titular.</figcaption>
         </figure>
 
         <section class="service-card card reveal" id="gpu-hydrodynamics" style="--d:0s">
-          <span class="badge-telemetry"><span class="live-dot"></span>GPU · LIVE SPEC</span>
+          <span class="badge-telemetry"><span class="live-dot"></span>GPU · STACK</span>
           <p class="eyebrow">Tecnología · Simulación</p>
           <h2>Hidrodinámica en GPU</h2>
           <p>Simulación de flujos con DualSPHysics, un solver de partículas SPH. El cálculo se ejecuta en GPU mediante CUDA y la visualización de resultados emplea OptiX.</p>
@@ -121,6 +134,7 @@ integrate: v += f/rho * dt
             <li><strong>Reporting:</strong> Power BI</li>
             <li><strong>QA:</strong> automated checks</li>
           </ul>
+          <p>Simulation case parameters (case setup, particle count, GPU model, runtimes) are available from the practitioner on request.</p>
         </section>
 
         <a class="external-card reveal" href="https://slvbr0.github.io" target="_blank" rel="noopener">

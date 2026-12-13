@@ -20,6 +20,8 @@
   var rafId = 0;
   var inView = true;
   var pointer = { x: -99999, y: -99999, active: false };
+  var drainGrad = null;
+  var posX = [], posY = [], posR = [];
 
   function count() { return window.innerWidth < 640 ? 280 : 650; }
 
@@ -29,6 +31,10 @@
     H = Math.max(1, Math.round(rect.height * DPR));
     canvas.width = W;
     canvas.height = H;
+    var cx = W * 0.82, cy = H * 0.62;
+    drainGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W, H) * 0.4);
+    drainGrad.addColorStop(0, 'rgba(110,231,183,.18)');
+    drainGrad.addColorStop(1, 'rgba(110,231,183,0)');
   }
 
   function seed() {
@@ -48,17 +54,16 @@
   function render() {
     ctx.clearRect(0, 0, W, H);
 
-    /* terrain contour glow near the drain */
-    var cx = W * 0.82, cy = H * 0.62;
-    var glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W, H) * 0.4);
-    glow.addColorStop(0, 'rgba(110,231,183,.18)');
-    glow.addColorStop(1, 'rgba(110,231,183,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, W, H);
+    /* terrain contour glow near the drain (gradient cached in fit) */
+    if (drainGrad) {
+      ctx.fillStyle = drainGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
 
-    var radius = 120 * DPR;
+    var radius = 150 * DPR;
     var r2 = radius * radius;
-    for (var i = 0; i < parts.length; i++) {
+    var n = parts.length;
+    for (var i = 0; i < n; i++) {
       var p = parts[i];
       var px = p.x * W;
       var py = p.y * H * (0.55 + 0.45 * p.x) + H * 0.28 * Math.sin(p.y * 9 + p.x * 4);
@@ -74,9 +79,26 @@
           oy = dy * f;
         }
       }
+      posX[i] = px + ox;
+      posY[i] = py + oy;
+      posR[i] = p.s * DPR;
+    }
+
+    /* emerald pass — one fillStyle for the group */
+    ctx.fillStyle = 'rgba(110,231,183,.95)';
+    for (var e = 0; e < n; e++) {
+      if (!parts[e].em) continue;
       ctx.beginPath();
-      ctx.arc(px + ox, py + oy, p.s * DPR, 0, Math.PI * 2);
-      ctx.fillStyle = p.em ? 'rgba(110,231,183,.95)' : 'rgba(190,220,255,.8)';
+      ctx.arc(posX[e], posY[e], posR[e], 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    /* pale pass — one fillStyle for the group */
+    ctx.fillStyle = 'rgba(190,220,255,.8)';
+    for (var g = 0; g < n; g++) {
+      if (parts[g].em) continue;
+      ctx.beginPath();
+      ctx.arc(posX[g], posY[g], posR[g], 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -86,6 +108,7 @@
       var p = parts[i];
       p.x += p.v;
       p.y += Math.sin(p.x * 7 + p.y * 3) * 0.00035;
+      if (p.x > 0.55) p.y += (0.62 - p.y) * 0.004;
       if (p.x > 1) { p.x = Math.random() * 0.08; p.y = Math.random(); }
     }
   }

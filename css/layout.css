@@ -80,14 +80,19 @@ main { min-height: calc(100vh - var(--header-h)); }
 
 @media (max-width: 900px) {
   .garden-grid {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: var(--space-6);
     width: min(100% - 2 * var(--space-4), var(--content-w));
     padding-block: var(--space-6) var(--space-7);
   }
+  .content { order: 1; min-width: 0; }
   .rail {
+    order: 2;
     position: static;
     top: auto;
+    min-width: 0;
   }
   .skip-link { top: -80px; }
 }

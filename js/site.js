@@ -17,6 +17,30 @@
     });
   }
 
+  /* Video bands: play only while visible */
+  document.querySelectorAll('.video-band video').forEach(function (video) {
+    if (reduce) {
+      video.autoplay = false;
+      video.removeAttribute('autoplay');
+      try { video.pause(); } catch (e) {}
+      return;
+    }
+    if ('IntersectionObserver' in window) {
+      var videoIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var v = entry.target;
+          if (entry.isIntersecting) {
+            var play = v.play();
+            if (play && play.catch) play.catch(function () {});
+          } else {
+            try { v.pause(); } catch (e) {}
+          }
+        });
+      }, { threshold: 0.2 });
+      videoIO.observe(video);
+    }
+  });
+
   /* IntersectionObserver reveals */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (revealEls.length) {
@@ -167,12 +191,26 @@
         status.removeAttribute('data-state');
       }
     }
+    form.addEventListener('input', function (event) {
+      var target = event.target;
+      if (target && target.getAttribute && target.getAttribute('aria-invalid') === 'true') {
+        target.removeAttribute('aria-invalid');
+      }
+    });
     form.addEventListener('submit', function (event) {
       event.preventDefault();
+      form.classList.add('was-validated');
+      var invalid = form.querySelector(':invalid');
+      if (invalid) {
+        invalid.setAttribute('aria-invalid', 'true');
+        try { invalid.focus(); } catch (e) {}
+        setStatus('Revisa los campos marcados.', 'error');
+        return;
+      }
       var keyInput = form.querySelector('input[name="access_key"]');
       var key = keyInput ? keyInput.value.trim() : '';
       if (!key || key.indexOf('{{WEB3FORMS_KEY}}') !== -1) {
-        setStatus('Formulario en configuración (Trial 2)', 'error');
+        setStatus('Canal de correo en habilitación — el formulario se activará próximamente. Disculpe las molestias.', 'error');
         return;
       }
       setStatus('Enviando…', null);
@@ -186,6 +224,7 @@
           if (!response.ok) throw new Error('HTTP ' + response.status);
           setStatus('Mensaje enviado. Gracias por contactarnos.', 'success');
           form.reset();
+          form.classList.remove('was-validated');
         })
         .catch(function () {
           setStatus('No se pudo enviar. Inténtalo de nuevo o escríbenos por correo.', 'error');

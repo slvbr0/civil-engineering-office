@@ -43,7 +43,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color var(--transition), background var(--transition), border-color var(--transition);
+  transition: transform var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive);
 }
 .nav-link:hover { color: var(--ink); background: var(--panel2); border-color: var(--line); }
 .nav-link.is-active { color: var(--ink); background: var(--panel2); border-color: var(--line-strong); }
@@ -98,6 +98,8 @@
   height: 100%;
   object-fit: cover;
   z-index: 0;
+  transform: translateY(var(--hero-py, 0px)) scale(1.08);
+  will-change: transform;
 }
 .hero-fallback {
   position: relative;
@@ -171,12 +173,12 @@ h3 { font-family: var(--headerFont); font-size: var(--text-xl); font-weight: 600
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 120ms ease, box-shadow 120ms ease, background var(--transition), color var(--transition), border-color var(--transition);
+  transition: transform var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive);
 }
 .btn-primary { background: var(--accent); color: #0a0a0a; }
 .btn-primary:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
 .btn-secondary { background: transparent; color: var(--ink); border-color: var(--line-strong); }
-.btn-secondary:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); border-color: var(--ink); }
+.btn-secondary:hover { background: var(--panel2); transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); border-color: var(--ink); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn:focus-visible, .btn-primary:focus-visible, .btn-secondary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
@@ -266,10 +268,12 @@ h3 { font-family: var(--headerFont); font-size: var(--text-xl); font-weight: 600
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel);
-  transition: transform 160ms cubic-bezier(.2, .7, .2, 1), box-shadow 160ms cubic-bezier(.2, .7, .2, 1), border-color var(--transition);
+  transition: transform var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive);
 }
 .service-card:hover, .case-card:hover,
+.card:hover,
 .external-card:hover, .rail-card:hover {
+  background: var(--panel2);
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-hard-lg);
   border-color: var(--line-strong);
@@ -280,6 +284,7 @@ h3 { font-family: var(--headerFont); font-size: var(--text-xl); font-weight: 600
 .service-card > * + * { margin-top: var(--space-3); }
 
 .case-meta { margin: 0 0 var(--space-2); font-family: var(--headerFont); font-size: var(--text-xs); color: var(--dim); letter-spacing: 0.04em; text-transform: uppercase; }
+.blueprint-slot { border: 1px dashed var(--line-strong); padding: var(--space-3); font-family: var(--headerFont); font-size: 11px; letter-spacing: .12em; color: var(--muted); display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); text-transform: uppercase; }
 .case-scope { color: var(--muted); font-size: var(--text-sm); margin: 0 0 var(--space-2); }
 .case-result { color: var(--ink); font-family: var(--headerFont); font-size: var(--text-sm); margin: 0; }
 .scope { color: var(--muted); font-size: var(--text-sm); }
@@ -299,7 +304,7 @@ h3 { font-family: var(--headerFont); font-size: var(--text-xl); font-weight: 600
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background var(--transition), color var(--transition), border-color var(--transition), transform 120ms ease, box-shadow 120ms ease;
+  transition: transform var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive);
 }
 .filter-btn:hover { border-color: var(--line-strong); color: var(--ink); }
 .filter-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -356,6 +361,9 @@ h3 { font-family: var(--headerFont); font-size: var(--text-xl); font-weight: 600
 .form-status[data-state="success"], .form-status.is-success { color: var(--ink); }
 .form-status[data-state="error"], .form-status.is-error { color: var(--coral); }
 
+form.was-validated :invalid,
+[aria-invalid="true"] { border-color: var(--coral); }
+
 .note {
   padding: var(--space-4);
   border: 1px solid var(--line);
@@ -383,7 +391,7 @@ h3 { font-family: var(--headerFont); font-size: var(--text-xl); font-weight: 600
   background: var(--panel);
   color: var(--ink);
   text-decoration: none;
-  transition: transform 160ms cubic-bezier(.2, .7, .2, 1), box-shadow 160ms cubic-bezier(.2, .7, .2, 1), border-color var(--transition);
+  transition: transform var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive);
 }
 .external-card h3 { font-size: var(--text-lg); margin: 0 0 var(--space-2); }
 .external-card p { margin: 0; color: var(--muted); font-size: var(--text-sm); }
@@ -465,6 +473,17 @@ html.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
 .tilt-perspective { perspective: 900px; }
 .tilt-card { transform-style: preserve-3d; will-change: transform; }
 
+/* Utilities */
+.mono { font-family: var(--headerFont); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* Telemetry live indicator */
 .live-dot {
   display: inline-block;
@@ -511,6 +530,8 @@ html.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
   z-index: 1;
   display: block;
   pointer-events: none;
+  transform: translateY(var(--hero-py, 0px)) scale(1.08);
+  will-change: transform;
 }
 .hero::after {
   content: "";
@@ -655,7 +676,7 @@ html.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
   .cred-pill { padding: 2px var(--space-2); font-size: var(--text-xs); }
 
   .hero-fallback { padding: clamp(64px, 10vh, 96px) var(--space-5) var(--space-6); }
-  .hero h1 { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+  .hero h1 { font-size: clamp(2.75rem, 8vw, 3.5rem); }
   .hero .lede { font-size: var(--text-base); }
   .btn-row { flex-direction: column; align-items: flex-start; }
 }

@@ -4,12 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23080808'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%236ee7b7'/%3E%3C/svg%3E">
   <title>Salvador Adam Llopis — Oficina Técnica de Ingeniería de Proyectos</title>
   <meta name="description" content="Oficina técnica de ingeniería de proyectos en Valencia: dirección de obra hidráulica, control técnico y económico, eficiencia hídrica y resiliencia climática, informes periciales.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Salvador Adam Llopis — Oficina Técnica de Ingeniería de Proyectos">
-  <meta property="og:description" content="Ingeniería de proyectos hidráulicos y de obra civil en Valencia / Comunitat Valenciana.">
+  <meta property="og:description" content="Oficina técnica de ingeniería de proyectos en Valencia: dirección de obra hidráulica, control técnico y económico, eficiencia hídrica y resiliencia climática, informes periciales.">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://slvbr0.github.io/civil-engineering-office/assets/media/hero-sph-poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Visualización conceptual de partículas de agua sobre terreno">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salvador Adam Llopis — Oficina Técnica de Ingeniería de Proyectos">
+  <meta name="twitter:description" content="Oficina técnica de ingeniería de proyectos en Valencia: dirección de obra hidráulica, control técnico y económico, eficiencia hídrica y resiliencia climática, informes periciales.">
+  <meta name="twitter:image" content="https://slvbr0.github.io/civil-engineering-office/assets/media/hero-sph-poster.jpg">
+  <link rel="canonical" href="https://slvbr0.github.io/civil-engineering-office/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Salvador Adam Llopis — Oficina Técnica de Ingeniería de Proyectos","areaServed":"Comunitat Valenciana","identifier":"CICCP nº 33723","url":"https://slvbr0.github.io/civil-engineering-office/"}</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -45,7 +57,8 @@
           <dl class="meta-list">
             <div><dt>Colegiado</dt><dd>CICCP nº 33723</dd></div>
             <div><dt>Ubicación</dt><dd>Valencia / Comunitat Valenciana</dd></div>
-            <div><dt>Correo profesional</dt><dd>{{PRO_EMAIL}}</dd></div>
+            <!-- {{PRO_EMAIL}} W_WEB_2 -->
+            <div><dt>Correo profesional</dt><dd data-pending="email">Canal de correo en habilitación</dd></div>
           </dl>
           <a class="btn-primary" href="contacto.html">Solicitar consulta</a>
         </div>
@@ -63,11 +76,11 @@
           <div class="hero-fallback">
             <div>
               <p class="eyebrow">Oficina Técnica · Valencia</p>
-              <h1><span data-scramble>Ingeniería que simula el agua</span></h1>
+              <h1><span class="sr-only">Ingeniería que simula el agua</span><span aria-hidden="true" data-scramble>Ingeniería que simula el agua</span></h1>
               <p class="lede">Ingeniería de proyectos hidráulicos y de obra civil. Dirección de obra, control técnico y económico, eficiencia hídrica e informes periciales. <em class="serif-accent">Del estudio a la obra ejecutada.</em></p>
               <div class="btn-row">
                 <a class="btn-primary" href="contacto.html">Solicitar consulta</a>
-                <a class="btn-secondary" href="tecnologia.html">GPU Simulation Stack (EN)</a>
+                <a class="btn-secondary" href="tecnologia.html#en-nvidia-brief">GPU Simulation Stack (EN)</a>
               </div>
               <div class="particle-controls">
                 <button type="button" class="btn btn-ghost-sm" data-particle-action="pause" aria-pressed="false">Pausar partículas</button>
@@ -123,19 +136,23 @@
         </section>
 
         <section class="chapters-seq reveal" aria-label="Capítulos">
-          <div class="chapters-index mono" aria-hidden="true">01 AGUA<br>02 OBRA<br>03 DATOS</div>
+          <nav class="chapters-index mono" aria-label="Capítulos">
+            <a href="#cap-agua">01 AGUA</a>
+            <a href="#cap-obra">02 OBRA</a>
+            <a href="#cap-datos">03 DATOS</a>
+          </nav>
           <div class="chapters-list">
-            <article class="chapter reveal" style="--d:0s">
+            <article class="chapter reveal" id="cap-agua" style="--d:0s">
               <p class="eyebrow">Capítulo 01 · Hidráulica</p>
               <h2>El agua no perdona. La ingeniería, tampoco.</h2>
               <p>Simulación SPH en GPU de inundaciones y drenaje urbano: física de partículas sobre CUDA.</p>
             </article>
-            <article class="chapter reveal" style="--d:.08s">
+            <article class="chapter reveal" id="cap-obra" style="--d:.08s">
               <p class="eyebrow">Capítulo 02 · Dirección de obra</p>
               <h2>Del plano a la calle.</h2>
               <p>450 km de alta velocidad Haramain y obra municipal concurrente en Tavernes. Proyecto, medición y certificación con firma propia — CICCP nº 33723.</p>
             </article>
-            <article class="chapter reveal" style="--d:.16s">
+            <article class="chapter reveal" id="cap-datos" style="--d:.16s">
               <p class="eyebrow">Capítulo 03 · Datos · GPU · IA</p>
               <h2>Simular antes de construir.</h2>
               <p>DualSPHysics sobre CUDA, paneles Python/Power BI y automatización de QA en el flujo de proyecto.</p>
