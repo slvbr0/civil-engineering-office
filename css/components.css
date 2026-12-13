@@ -673,3 +673,23 @@ html.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
   .filter-btn:hover { transform: none !important; }
   .live-dot { animation: none; }
 }
+
+/* Footer NVIDIA badge — accent dot inherits telemetry color */
+.nvidia-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--headerFont);
+  font-size: 11px;
+  letter-spacing: .16em;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  margin-top: 14px;
+}
+.nvidia-badge:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-hard);
+}
