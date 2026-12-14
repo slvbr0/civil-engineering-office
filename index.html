@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="css/components.css">
   <script src="js/site.js" defer></script>
   <script src="js/particles.js" defer></script>
+  <script src="js/featured-render.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -72,7 +73,7 @@
           <span class="hud-corner hud-tr" aria-hidden="true"></span>
           <span class="hud-corner hud-bl" aria-hidden="true"></span>
           <span class="hud-corner hud-br" aria-hidden="true"></span>
-          <aside class="hud-telemetry" aria-hidden="true">CICCP Nº 33723<br><span class="live-dot"></span>GPU · CUDA SPH<br>DUALSPHYSICS / OPTIX<br>VALENCIA</aside>
+          <aside class="hud-telemetry" aria-hidden="true">CICCP Nº 33723<br><span class="live-dot"></span>CUDA · SPH · OptiX<br>DUALSPHYSICS<br>VALENCIA</aside>
           <div class="hero-fallback">
             <div>
               <p class="eyebrow">Oficina Técnica · Valencia</p>
@@ -83,8 +84,23 @@
                 <a class="btn-secondary" href="tecnologia.html#en-nvidia-brief">GPU Simulation Stack (EN)</a>
               </div>
               <div class="particle-controls">
-                <button type="button" class="btn btn-ghost-sm" data-particle-action="pause" aria-pressed="false">Pausar partículas</button>
-                <button type="button" class="btn btn-ghost-sm" data-particle-action="reset">Reiniciar campo</button>
+                <div class="particle-panel">
+                  <label for="particle-count">Partículas</label>
+                  <input type="range" id="particle-count" name="particle-count" min="100" max="800" value="455" step="50">
+                  <span id="particle-count-val">455</span>
+                </div>
+                <div class="particle-panel">
+                  <label for="flow-velocity">Flujo</label>
+                  <input type="range" id="flow-velocity" name="flow-velocity" min="1" max="8" value="3" step="0.5">
+                  <span id="flow-velocity-val">3.0×</span>
+                </div>
+                <div class="particle-panel">
+                  <label for="drain-pos">Barrera</label>
+                  <input type="range" id="drain-pos" name="drain-pos" min="70" max="95" value="82" step="1">
+                  <span id="drain-pos-val">82%</span>
+                </div>
+                <button type="button" class="btn btn-ghost-sm" data-particle-action="pause" aria-pressed="false">Pausar</button>
+                <button type="button" class="btn btn-ghost-sm" data-particle-action="reset">Reiniciar</button>
               </div>
               <div class="tilt-perspective">
                 <aside class="tilt-card card" data-tilt>

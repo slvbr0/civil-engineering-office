@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
   <script src="js/site.js" defer></script>
+  <script src="js/dambreak.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -71,14 +72,19 @@
         </header>
 
         <figure class="video-band reveal">
+          <canvas id="dam-break" class="dam-sim" aria-hidden="true" width="1280" height="720"></canvas>
           <video class="hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" focusable="false" poster="assets/media/hero-sph-poster.jpg">
             <source src="assets/media/hero-sph.webm" type="video/webm">
           </video>
-          <figcaption class="note">Prueba visual de simulación SPH (render Blender) — captura DualSPHysics pendiente de autorización del titular.</figcaption>
+          <figcaption class="note">Simulación hidráulica SPH (Blender render) — partículas con gravedad y canal de drenaje interactivo.</figcaption>
         </figure>
+        <div class="dam-controls" style="margin-top: 12px;">
+          <button type="button" class="btn btn-ghost-sm" id="dam-release" aria-pressed="false">Liberar dique</button>
+          <button type="button" class="btn btn-ghost-sm" id="dam-reset">Reiniciar</button>
+        </div>
 
         <section class="service-card card reveal" id="gpu-hydrodynamics" style="--d:0s">
-          <span class="badge-telemetry"><span class="live-dot"></span>GPU · STACK</span>
+          <span class="badge-telemetry"><span class="live-dot"></span>CUDA · SPH · OptiX</span>
           <p class="eyebrow">Tecnología · Simulación</p>
           <h2>Hidrodinámica en GPU</h2>
           <p>Simulación de flujos con DualSPHysics, un solver de partículas SPH. El cálculo se ejecuta en GPU mediante CUDA y la visualización de resultados emplea OptiX.</p>
@@ -134,6 +140,24 @@ integrate: v += f/rho * dt
             <li><strong>Reporting:</strong> Power BI</li>
             <li><strong>QA:</strong> automated checks</li>
           </ul>
+          <div class="kpi-row en-kpi" style="margin: 1.5rem 0;">
+            <div class="kpi">
+              <span class="kpi-value">450 km</span>
+              <span class="kpi-label">Haramain HSR QA/QC</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-value">5+</span>
+              <span class="kpi-label">concurrent obras</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-value">CICCP nº 33723</span>
+              <span class="kpi-label">Colegiado</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-value">10+</span>
+              <span class="kpi-label">years experience</span>
+            </div>
+          </div>
           <p>Simulation case parameters (case setup, particle count, GPU model, runtimes) are available from the practitioner on request.</p>
         </section>
 

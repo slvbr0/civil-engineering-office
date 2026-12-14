@@ -258,6 +258,51 @@
     });
   }
 
+  /* Chapter scroll-spy on .chapters-index */
+  if (!reduce) {
+    var chapterIndex = document.querySelector('.chapters-index');
+    var chapterLinks = chapterIndex ? chapterIndex.querySelectorAll('a[href^="#"]') : null;
+    if (chapterLinks && chapterLinks.length) {
+      var chapterSections = [];
+      chapterLinks.forEach(function (link) {
+        var id = link.getAttribute('href').slice(1);
+        var section = document.getElementById(id);
+        if (section) chapterSections.push({ link: link, section: section });
+      });
+      if (chapterSections.length) {
+        function updateChapterSpy() {
+          var viewportHeight = window.innerHeight;
+          var closestIdx = -1;
+          var closestDist = Infinity;
+          for (var i = 0; i < chapterSections.length; i++) {
+            var s = chapterSections[i].section;
+            var rect = s.getBoundingClientRect();
+            var sectionTop = rect.top;
+            var sectionBottom = rect.bottom;
+            var dist = Math.abs((sectionTop + sectionBottom / 2) - viewportHeight / 2);
+            if (sectionTop < viewportHeight * 0.75 && sectionBottom > viewportHeight * 0.25) {
+              if (dist < closestDist) {
+                closestDist = dist;
+                closestIdx = i;
+              }
+            }
+          }
+          chapterLinks.forEach(function (link) {
+            link.removeAttribute('aria-current');
+            link.classList.remove('is-active');
+          });
+          if (closestIdx >= 0) {
+            chapterLinks[closestIdx].setAttribute('aria-current', 'page');
+            chapterLinks[closestIdx].classList.add('is-active');
+          }
+        }
+        window.addEventListener('scroll', updateChapterSpy, { passive: true });
+        window.addEventListener('resize', updateChapterSpy);
+        updateChapterSpy();
+      }
+    }
+  }
+
   /* Footer year */
   var year = new Date().getFullYear();
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = year; });

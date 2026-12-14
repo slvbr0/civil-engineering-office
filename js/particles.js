@@ -23,7 +23,18 @@
   var drainGrad = null;
   var posX = [], posY = [], posR = [];
 
-  function count() { return window.innerWidth < 640 ? 280 : 650; }
+  /* Slider config with defaults matching proposal */
+  var config = {
+    particleCount: 455,
+    flowVelocity: 3,
+    drainPos: 82
+  };
+
+  /* Get particle count: slider value or device default */
+  function count() {
+    var slider = document.getElementById('particle-count');
+    return slider ? parseInt(slider.value, 10) || 280 : (window.innerWidth < 640 ? 280 : 650);
+  }
 
   function fit() {
     var rect = canvas.getBoundingClientRect();
@@ -31,7 +42,8 @@
     H = Math.max(1, Math.round(rect.height * DPR));
     canvas.width = W;
     canvas.height = H;
-    var cx = W * 0.82, cy = H * 0.62;
+    var drainX = config.drainPos / 100;
+    var cx = W * drainX, cy = H * 0.62;
     drainGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, Math.max(W, H) * 0.4);
     drainGrad.addColorStop(0, 'rgba(110,231,183,.18)');
     drainGrad.addColorStop(1, 'rgba(110,231,183,0)');
@@ -104,9 +116,10 @@
   }
 
   function step() {
+    var velFactor = config.flowVelocity / 3;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
-      p.x += p.v;
+      p.x += p.v * velFactor;
       p.y += Math.sin(p.x * 7 + p.y * 3) * 0.00035;
       if (p.x > 0.55) p.y += (0.62 - p.y) * 0.004;
       if (p.x > 1) { p.x = Math.random() * 0.08; p.y = Math.random(); }
@@ -189,6 +202,44 @@
       if (reduce || userPaused) render();
     });
   }
+
+  /* Slider controls: particle count, flow velocity, drain position */
+  var countSlider = document.getElementById('particle-count');
+  var velSlider = document.getElementById('flow-velocity');
+  var drainSlider = document.getElementById('drain-pos');
+  var countVal = document.getElementById('particle-count-val');
+  var velVal = document.getElementById('flow-velocity-val');
+  var drainVal = document.getElementById('drain-pos-val');
+
+  function clamp(val, min, max) { return Math.max(min, Math.min(max, val)); }
+
+  if (countSlider) {
+    countSlider.addEventListener('input', function () {
+      config.particleCount = parseInt(this.value, 10);
+      if (countVal) countVal.textContent = config.particleCount;
+      seed();
+      if (reduce || userPaused || !running) render();
+    });
+  }
+  if (countVal) { countVal.textContent = config.particleCount; }
+
+  if (velSlider) {
+    velSlider.addEventListener('input', function () {
+      config.flowVelocity = parseFloat(this.value) || 3;
+      if (velVal) velVal.textContent = config.flowVelocity.toFixed(1) + '\u00d7';
+    });
+  }
+  if (velVal) { velVal.textContent = config.flowVelocity.toFixed(1) + '\u00d7'; }
+
+  if (drainSlider) {
+    drainSlider.addEventListener('input', function () {
+      config.drainPos = parseInt(this.value, 10);
+      if (drainVal) drainVal.textContent = config.drainPos + '%';
+      fit();
+      render();
+    });
+  }
+  if (drainVal) { drainVal.textContent = config.drainPos + '%'; }
 
   fit();
   seed();
