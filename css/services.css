@@ -1,0 +1,56 @@
+/* Services: one repeated block. Image, title, description, deliverables, clients, diagram. */
+.svc-list { border-top: 0; }
+#service-detail { padding-block: 0; }
+.svc {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "media body" "diagram diagram";
+  gap: var(--space-6) var(--space-7);
+  padding-block: var(--space-7); border-bottom: var(--border);
+  align-items: start;
+}
+.svc:last-child { border-bottom: 0; }
+.svc-media { grid-area: media; min-width: 0; }
+.svc-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.svc-media figcaption { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); font-family: var(--font-mono); font-size: .75rem; line-height: 1.5; }
+.svc-media .fig-no { color: var(--accent); white-space: nowrap; }
+.svc-body { grid-area: body; min-width: 0; }
+.svc-body h2 { margin-bottom: var(--space-3); }
+.svc-body > p { color: var(--muted); }
+.svc-meta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-5); padding-top: var(--space-4); border-top: var(--border); }
+.svc-meta h3 { margin-bottom: var(--space-2); font-family: var(--font-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.svc-meta ul { list-style: none; padding: 0; }
+.svc-meta li { font-size: var(--t-small); padding-block: var(--space-1); }
+.svc-meta p { font-size: var(--t-small); color: var(--ink-2); }
+.svc-diagram { grid-area: diagram; border-top: var(--border); padding-top: var(--space-5); }
+.svc-diagram svg { display: block; width: 100%; max-width: 720px; height: auto; color: var(--petrol); }
+.diagram-legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-top: var(--space-3); font-family: var(--font-mono); font-size: .75rem; line-height: 1.5; color: var(--muted); }
+.diagram-legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.diagram-legend span::before { content: ""; width: var(--space-3); height: 1px; background: var(--petrol); }
+.svc-diagram figcaption { margin-top: var(--space-2); font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+@media (max-width: 899.98px) {
+  .svc { grid-template-columns: 1fr; grid-template-areas: "media" "body" "diagram"; gap: var(--space-5); padding-block: var(--space-6); }
+  .svc-media img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 599.98px) {
+  .svc-meta { grid-template-columns: 1fr; gap: var(--space-4); }
+}
+
+/* evidence cards */
+.evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); align-items: stretch; }
+.evidence { display: flex; flex-direction: column; background: var(--surface); border: var(--border); }
+.evidence img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.evidence-body { display: flex; flex-direction: column; flex: 1 1 auto; padding: var(--space-5); }
+.evidence h3 { margin-bottom: var(--space-2); }
+.evidence .meta { font-family: var(--font-mono); font-size: var(--t-label); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--space-3); }
+.evidence p { font-size: var(--t-small); color: var(--muted); }
+.evidence dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--border); font-size: var(--t-small); }
+.evidence dt { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); }
+.evidence dd { margin: 0; }
+@media (max-width: 767.98px) { .evidence-grid { grid-template-columns: 1fr; } }
+
+/* scope / terms */
+.terms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+.terms { border: var(--border); background: var(--surface); padding: var(--space-5); }
+.terms h3 { margin-bottom: var(--space-2); }
+.terms p { font-size: var(--t-small); color: var(--muted); }
+@media (max-width: 767.98px) { .terms-grid { grid-template-columns: 1fr; } }

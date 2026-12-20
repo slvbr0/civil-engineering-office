@@ -1,44 +1,43 @@
-/* Design tokens — refined dark (slvbr0.github.io signature) */
+/* v9 tokens. Light paper, oxide accent, petrol for technical marks.
+   All spacing values come from the 4/8/12/16/24/32/48/72/96 scale. */
 :root {
-  color-scheme: dark;
+  --paper: #F7F4EC;
+  --paper-2: #EFEAE0;
+  --surface: #FCFAF4;
+  --ink: #171512;
+  --ink-2: #2E2924;
+  --muted: #5E5850;
+  --rule: #D8D1C4;
+  --rule-strong: #A89E8F;
+  --accent: #A33A12;
+  --accent-ink: #FFF8F0;
+  --petrol: #1E4D4A;
+  --petrol-ink: #EAF4F1;
+  --heat-0: #ECE7DB;
+  --heat-1: #D5E3DE;
+  --heat-2: #A9CCC5;
+  --heat-3: #71A79E;
+  --heat-4: #2E6F67;
+  --focus: #A33A12;
 
-  /* Surfaces */
-  --paper: #080808;
-  --panel: #101010;
-  --panel2: #141414;
+  --font-display: 'Newsreader', ui-serif, Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  /* Text */
-  --ink: #f5f5f5;
-  --muted: #a7a7a7;
-  --dim: #808080;
+  --t-display: clamp(2.75rem, 1.5rem + 5vw, 5rem);
+  --t-h1-page: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --t-h2: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem);
+  --t-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --t-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --t-body: 1.0625rem;
+  --t-small: 0.9375rem;
+  --t-label: 0.75rem;
+  --lh-display: 0.98;
+  --lh-h2: 1.08;
+  --lh-body: 1.65;
+  --measure: 68ch;
+  --measure-wide: 78ch;
 
-  /* Lines */
-  --line: rgba(255, 255, 255, .10);
-  --line-strong: rgba(255, 255, 255, .22);
-
-  /* Accents — white actions; emerald telemetry only; coral errors only */
-  --accent: #f5f5f5;
-  --emerald: #6ee7b7;
-  --coral: #ff7a7a;
-
-  --grid: rgba(255, 255, 255, .045);
-
-  /* Type */
-  --headerFont: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --bodyFont: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --serif: Georgia, 'Times New Roman', serif;
-  --display-size: clamp(2.75rem, 6vw, 5rem);
-
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1.05rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.25rem;
-  --text-hero: var(--display-size);
-
-  /* Space */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -46,31 +45,50 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --space-8: 64px;
+  --space-8: 72px;
   --space-9: 96px;
 
-  /* Geometry */
-  --radius: 2px;
-  --shadow-hard: 3px 3px 0 #000;
-  --shadow-hard-lg: 8px 8px 0 #050505;
-
+  --wrap: 1280px;
+  --gutter: clamp(16px, 4vw, 48px);
   --header-h: 72px;
-  --rail-w: 240px;
-  --content-w: 860px;
-  --page-w: 1180px;
+  --section-pad: var(--space-7);
+  --radius: 0;
+  --border: 1px solid var(--rule);
 
-  --transition: 160ms ease;
-  --transition-interactive: 280ms cubic-bezier(.2, .7, .2, 1);
-  --focus-ring: 0 0 0 3px rgba(255, 255, 255, .35);
+  --z-base: 0;
+  --z-header: 40;
+  --z-overlay: 80;
+  --z-skip: 100;
 
-  /* Legacy aliases used by components */
-  --font-body: var(--bodyFont);
-  --font-display: var(--headerFont);
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-pill: var(--radius);
-  --card: var(--panel);
-  --slate: var(--muted);
-  --hairline: var(--line);
+  --dur: 200ms;
+  --ease: cubic-bezier(.2, .6, .2, 1);
+}
+
+html[data-theme="dark"] {
+  --paper: #0F1312;
+  --paper-2: #151B18;
+  --surface: #121715;
+  --ink: #EDE8DE;
+  --ink-2: #D8D2C6;
+  --muted: #A9A296;
+  --rule: #2A312D;
+  --rule-strong: #5E675F;
+  --accent: #F07A3C;
+  --accent-ink: #140D08;
+  --petrol: #8CC4B9;
+  --petrol-ink: #0B1F1C;
+  --heat-0: #1B2320;
+  --heat-1: #233B37;
+  --heat-2: #2F5C56;
+  --heat-3: #4A8A80;
+  --heat-4: #79C1B5;
+  --focus: #F07A3C;
+}
+
+@media (max-width: 767.98px) {
+  :root { --header-h: 64px; --section-pad: var(--space-6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 1ms; }
 }
